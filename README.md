@@ -1,8 +1,8 @@
 # Cardinal
 
 Song lyric workshop: syllable counts, stress patterns, rhyme schemes, rhyme and synonym suggestions, and
-checks for Suno songs and albums. Plus `audio.py`, which turns a song into spectrograms, colored
-waveforms and loudness numbers.
+checks for Suno songs and albums. Plus `audio.py` and `audio_deep.py`, which turn a song into
+spectrograms, colored waveforms, stereo maps and loudness numbers.
 
 ## Setup
 
