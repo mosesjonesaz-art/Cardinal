@@ -39,14 +39,17 @@ You can't hear audio, so look at it. Never comment on how a song sounds without 
 
 1. Get the file into the container. Suno song: take the id from the link, call the Suno `audio-download`
    tool (ask Moses before it spends a download credit) and `curl -sSfL -o` its url. Also call
-   `audio-analysis` for Suno's own BPM, key and section labels. Otherwise: a file in `inbox/` (pull the
-   branch he uploaded to), or a direct link.
+   `audio-analysis` for Suno's own BPM, key and section labels. Otherwise: a file he attached to the chat,
+   a file in `inbox/` (pull the branch he uploaded to), or a direct link.
 2. `python audio.py analyze <file>`. It prints the report and writes PNGs to `analysis/<name>/`.
 3. Open every PNG with Read before saying anything: `overview.png` (3-band waveform with red lows, yellow
    mids and blue highs, plus spectrogram, loudness and stereo width over time), `spectrogram.png`, `balance.png`.
 4. For any spot worth a closer look (a drop, a harsh vocal, a muddy chorus), rerun with
    `--zoom 1:05-1:25` (repeatable) and read the zoom image.
-5. Tie each claim to what's on the screen: a timestamp, frequency range or number. The detected key,
+5. For stereo/binaural placement, noise, rhythm and bass, run `python audio_deep.py <file>` (after step 2, so
+   it reuses the BPM) and read `stereo_map.png` and `noise_map.png`. Add `--region 0:49-1:14` (repeatable)
+   for a drum grid, bass notes and pulse rates of one section, and read each `region_*.png`.
+6. Tie each claim to what's on the screen: a timestamp, frequency range or number. The detected key,
    sections and narrow peaks are estimates; say so, and prefer Suno's `audio-analysis` where they differ.
 
 `analysis/` is gitignored. Don't save audio or analysis unless Moses asks.

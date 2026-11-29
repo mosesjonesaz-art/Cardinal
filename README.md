@@ -93,6 +93,21 @@ The report (`report.txt`, `report.json`) covers:
 - **Stereo:** correlation, low-end mono check and width.
 - **Sections:** loudness, band levels and width for each detected section.
 
+For a deeper look, run `audio_deep.py` afterwards. It writes to the same folder:
+
+```bash
+python audio_deep.py song.mp3                             # stereo/binaural map and noise map
+python audio_deep.py song.mp3 --region 0:49-1:14          # plus a rhythm and bass close-up
+```
+
+- **stereo_map.png**: pan and left/right correlation for every frequency band over time, the tiny
+  left/right time delays that make binaural placement, and the tonal / drums / noise share over time.
+- **noise_map.png**: how noise-like or distorted each octave is over time, and the whole-song stereo
+  profile by frequency.
+- **region_*.png**: band envelopes, how fast each band pulses in note values (wobbles, chops, triplets),
+  bass notes, and a drum grid of kick, snare and hats on every 16th note.
+- **deep.json**: the numbers behind the images.
+
 Upload songs to `inbox/` on GitHub to hand them over.
 
 ## How it works
