@@ -86,6 +86,12 @@ DRIFT_WORDS = {
     "dirt road": "country",
 }
 CAPS_OK = {"i", "god", "lord", "heaven", "hell", "hallelujah", "amen"}
+# Phrases from Moses's own songs. Every song must be fresh: never reuse these.
+# Add any phrase he calls out as lifted from his other songs.
+BORROWED = [
+    "easy now", "dead men walking", "dead man and walk", "chalk outline", "count the heads",
+    "hate it here", "statue that learned how to breathe", "picked up the chalk",
+]
 
 
 # ---------------------------------------------------------------- words ----
@@ -622,6 +628,9 @@ def suno_checks(sections: list[dict]) -> list[str]:
             for term, lane in DRIFT_WORDS.items():
                 if re.search(rf"\b{re.escape(term)}\b", joined):
                     issues.append(f"{where}: '{term}' can pull the song toward {lane}")
+            for phrase in BORROWED:
+                if re.search(rf"\b{re.escape(phrase)}\b", joined):
+                    issues.append(f"{where}: '{phrase}' is from one of his other songs; write a fresh line")
 
     for base in ("verse", "pre-chorus", "chorus"):
         shapes = {s["tag"]: s["shape"] for s in by_base.get(base, []) if s["shape"]}
