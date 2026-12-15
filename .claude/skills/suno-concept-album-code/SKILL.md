@@ -23,6 +23,9 @@ asks. These rules come from his feedback. Follow them on the first draft so he n
 
 These apply to every song, single or album, unless he says otherwise for that song:
 
+- **Fresh lines only.** Every song is new. Never reuse a phrase, hook or image from his other songs,
+  including the example lines in this skill (they show the standard; they aren't material). `lyrics.py`
+  flags known ones from its `BORROWED` list; add any phrase he calls out.
 - **Figurative, not on the nose.** Symbol, metaphor and image carry the meaning. Never state the feeling or
   the plot outright; let a concrete picture do it.
 - **Catchy beats clever.** Aim for a hook he can hum after one listen: short repeated phrases, the title
